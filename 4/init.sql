@@ -1,10 +1,13 @@
+DROP TABLE IF EXISTS orders;
+DROP TABLE IF EXISTS customers CASCADE;
+
 CREATE TABLE customers (
-    customer_id SERIAL PRIMARY KEY,
+    customer_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     customer_name VARCHAR(100) NOT NULL
 );
 
 CREATE TABLE orders (
-    order_id SERIAL PRIMARY KEY,
+    order_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     customer_id INTEGER REFERENCES customers(customer_id),
     order_date DATE NOT NULL,
     total_amount NUMERIC NOT NULL

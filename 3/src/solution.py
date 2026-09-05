@@ -1,7 +1,13 @@
-import psycopg2
-from psycopg2.extras import execute_values
+import psycopg
 
-conn = psycopg2.connect('postgresql://postgres:@localhost:5432/test_db')
+
+conn = psycopg.connect(
+    host="127.0.0.1",
+    port=5432,
+    user="python_sql_user",
+    password="python_sql_password",
+    dbname="python_sql_db",
+)
 
 
 # BEGIN (write your solution here)

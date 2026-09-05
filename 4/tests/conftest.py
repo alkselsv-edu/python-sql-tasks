@@ -1,12 +1,14 @@
+import os
+
+import psycopg
 import pytest
-import psycopg2
-import psycopg2.extras
+
+DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://python_sql_user:python_sql_password@127.0.0.1:5432/python_sql_db")
 
 
 @pytest.fixture(scope="session")
 def db_connection():
-    conn = psycopg2.connect("postgresql://postgres:@localhost:5432/test_db")
-    conn.set_isolation_level(psycopg2.extensions.ISOLATION_LEVEL_READ_COMMITTED)
+    conn = psycopg.connect(DATABASE_URL)
     yield conn
     conn.close()
 
@@ -14,16 +16,15 @@ def db_connection():
 @pytest.fixture(scope="session", autouse=True)
 def setup_database(db_connection):
     with db_connection.cursor() as cur:
-        with open('init.sql', 'r') as f:
-            sql_script = f.read()
-        cur.execute(sql_script)
-        db_connection.commit()
+        with open("init.sql", encoding="utf-8") as file:
+            cur.execute(file.read())
+    db_connection.commit()
 
 
-@pytest.fixture(scope="function")
+@pytest.fixture
 def db_transaction(db_connection):
-    with db_connection:
-        with db_connection.cursor() as cur:
-            cur.execute("BEGIN")
-            yield db_connection
-            cur.execute("ROLLBACK")
+    db_connection.rollback()
+    try:
+        yield db_connection
+    finally:
+        db_connection.rollback()

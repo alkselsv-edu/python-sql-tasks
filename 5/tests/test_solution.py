@@ -11,6 +11,7 @@ def test_solution(db_transaction):
     comment_2 = {'post_id': post_id, 'author_id': 24, 'content': 'totally disagree btw i use arch'}
     comment_1_id = add_comment(db_transaction, comment_1)
     comment_2_id = add_comment(db_transaction, comment_2)
+    db_transaction.commit()
 
     latest_post = get_latest_posts(db_transaction, 1)[0]
     latest_post_comment_1 = next(c for c in latest_post['comments'] if c['id'] == comment_1_id)

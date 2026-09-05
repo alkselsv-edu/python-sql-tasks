@@ -1,7 +1,4 @@
-console:
-	@python-console
-
 test:
-	@poetry run pytest
+	@uv run pytest
 
 .PHONY: test

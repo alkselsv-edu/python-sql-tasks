@@ -1,8 +1,8 @@
 DROP TABLE IF EXISTS movies;
 
 CREATE TABLE movies (
-    id SERIAL PRIMARY KEY,
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     title VARCHAR(255),
-    release_year INT,
-    duration INT
+    release_year INTEGER,
+    duration INTEGER
 );
